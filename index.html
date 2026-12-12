@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BRAINROT ZONE 9000 🧠</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧠</text></svg>">
+<style>
+  :root{
+    --ink:#0b0b0f;
+    --paper:#fffaf0;
+    --hot:#ff2d81;
+    --lime:#c8ff2e;
+    --cyan:#2dfaff;
+    --violet:#8b5cff;
+    --orange:#ff8a3d;
+    --pink:#ff8fb1;
+    --font-display:"Arial Black","Arial Bold",Impact,system-ui,sans-serif;
+    --font-body:"Comic Sans MS","Trebuchet MS",Verdana,system-ui,sans-serif;
+    --shadow:8px 8px 0 var(--ink);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; min-height:100vh; color:var(--ink);
+    font-family:var(--font-body);
+    background:
+      radial-gradient(1000px 600px at 10% -10%, #2b1b5a 0%, transparent 60%),
+      radial-gradient(900px 600px at 110% 10%, #5a1b3a 0%, transparent 55%),
+      radial-gradient(800px 700px at 50% 120%, #1b4a52 0%, transparent 60%),
+      var(--ink);
+    overflow-x:hidden;
+  }
+  body::after{
+    content:""; position:fixed; inset:0; pointer-events:none; z-index:2;
+    background:repeating-linear-gradient(0deg, rgba(255,255,255,.05) 0 1px, transparent 1px 4px);
+    mix-blend-mode:overlay;
+  }
+  header, main, footer, .ticker, .plus{ position:relative; z-index:1 }
+
+  /* ---------- canvas / decor ---------- */
+  #rain{ position:fixed; inset:0; z-index:5; pointer-events:none; width:100%; height:100% }
+
+  /* ---------- header ---------- */
+  .site-head{ text-align:center; padding:56px 20px 30px }
+  .badge{
+    display:inline-block; background:var(--lime); border:3px solid var(--ink);
+    border-radius:99px; padding:6px 16px; font-weight:700; letter-spacing:.12em;
+    font-size:.72rem; text-transform:uppercase; box-shadow:4px 4px 0 var(--ink);
+    transform:rotate(-2deg);
+  }
+  h1.glitch{
+    font-family:var(--font-display); font-size:clamp(2.4rem, 9vw, 6rem);
+    line-height:.92; margin:18px 0 8px; color:var(--paper);
+    letter-spacing:-.02em; text-transform:uppercase;
+    text-shadow:5px 5px 0 var(--hot), 10px 10px 0 var(--violet), 0 0 40px rgba(45,250,255,.35);
+    animation:glitch 4s infinite steps(1);
+  }
+  @keyframes glitch{
+    0%,92%,100%{ transform:translate(0) }
+    94%{ transform:translate(-4px,2px) skewX(4deg) }
+    96%{ transform:translate(5px,-3px) skewX(-5deg) }
+    98%{ transform:translate(-2px,0) }
+  }
+  .sub{ color:#d7d2ff; max-width:46ch; margin:14px auto 0; font-size:1.02rem }
+
+  /* ---------- ticker ---------- */
+  .ticker{
+    background:var(--lime); border-top:4px solid var(--ink); border-bottom:4px solid var(--ink);
+    overflow:hidden; transform:rotate(-.6deg); margin:34px -12px 0;
+  }
+  .ticker-track{ display:flex; width:max-content; animation:scroll 26s linear infinite }
+  .ticker-copy{
+    display:flex; gap:40px; padding:10px 20px; align-items:center;
+    font-family:var(--font-display); font-size:1rem; text-transform:uppercase;
+    white-space:nowrap;
+  }
+  @keyframes scroll{ from{ transform:translateX(0) } to{ transform:translateX(-50%) } }
+
+  /* ---------- layout ---------- */
+  main{ max-width:1180px; margin:0 auto; padding:48px 20px 64px }
+
+  /* ---------- hero ---------- */
+  .hero{ display:grid; grid-template-columns:1.05fr .95fr; gap:26px; align-items:stretch }
+  .panel{
+    background:var(--paper); border:4px solid var(--ink);
+    border-radius:28px; box-shadow:var(--shadow);
+  }
+  .showcase{ position:relative; padding:18px; display:flex; flex-direction:column; cursor:pointer }
+  .showcase-art{
+    flex:1; min-height:320px; border:3px dashed rgba(11,11,15,.28); border-radius:20px;
+    display:grid; place-items:center; padding:10px; overflow:hidden;
+    background:radial-gradient(#0b0b0f14 1.5px, transparent 1.5px) 0 0/14px 14px,
+               linear-gradient(160deg,#ffe9f4,#e4fffb);
+  }
+  .showcase-art svg{ width:min(100%, 380px); height:auto; display:block }
+  .showcase.flash .showcase-art{ animation:pop .45s cubic-bezier(.2,1.6,.4,1) }
+  @keyframes pop{ from{ transform:scale(.82) rotate(-3deg) } to{ transform:scale(1) rotate(0) } }
+  .sticker{
+    position:absolute; top:-14px; left:22px; z-index:2;
+    background:var(--hot); color:#fff; border:3px solid var(--ink); border-radius:8px;
+    padding:4px 12px; font-family:var(--font-display); font-size:.76rem;
+    letter-spacing:.08em; transform:rotate(-3deg); box-shadow:3px 3px 0 var(--ink);
+    text-transform:uppercase;
+  }
+  .showcase-info{ padding-top:14px }
+  #showcaseName{ font-family:var(--font-display); font-size:clamp(1.1rem,2.6vw,1.7rem); margin:6px 0 4px; text-transform:uppercase }
+  #showcaseTag{ margin:0; color:#4b4459; font-size:.9rem }
+
+  .side{ padding:24px; display:flex; flex-direction:column; gap:16px }
+  .side-title{ font-family:var(--font-display); margin:0; font-size:1.6rem; text-transform:uppercase }
+  .side-text{ margin:0; color:#4b4459 }
+
+  /* ---------- buttons ---------- */
+  .btn{
+    font-family:var(--font-display); text-transform:uppercase; letter-spacing:.04em;
+    background:var(--lime); border:4px solid var(--ink); border-radius:14px;
+    padding:14px 22px; font-size:1rem; cursor:pointer; color:var(--ink);
+    box-shadow:6px 6px 0 var(--ink);
+    transition:transform .12s, box-shadow .12s, background .2s;
+  }
+  .btn:hover{ transform:translate(-2px,-2px); box-shadow:8px 8px 0 var(--ink); background:var(--cyan) }
+  .btn:active{ transform:translate(3px,3px); box-shadow:2px 2px 0 var(--ink) }
+  .btn:focus-visible{ outline:4px solid var(--violet); outline-offset:3px }
+  .btn.big{ width:100%; font-size:1.15rem; padding:18px; background:var(--hot); color:#fff }
+  .btn.small{ padding:10px 14px; font-size:.8rem; border-width:3px; box-shadow:4px 4px 0 var(--ink) }
+
+  /* ---------- meter ---------- */
+  .meter{ margin-top:auto }
+  .meter-head{
+    display:flex; justify-content:space-between; text-transform:uppercase;
+    font-family:var(--font-display); font-size:.8rem; letter-spacing:.08em; margin-bottom:6px;
+  }
+  .meter-track{ height:26px; background:#0b0b0f14; border:3px solid var(--ink); border-radius:99px; overflow:hidden }
+  .meter-fill{ height:100%; width:0%; background:linear-gradient(90deg,var(--cyan),var(--lime),var(--hot)); transition:width .35s cubic-bezier(.2,1.4,.4,1) }
+  .hint{ font-size:.78rem; color:#5b5568; margin:8px 0 0 }
+
+  /* ---------- roster ---------- */
+  .roster{ margin-top:64px }
+  .roster-head{ display:flex; align-items:end; justify-content:space-between; gap:16px; flex-wrap:wrap; margin-bottom:26px }
+  .section-title{
+    font-family:var(--font-display); color:var(--paper);
+    font-size:clamp(1.5rem,4vw,2.6rem); margin:0; text-transform:uppercase;
+    text-shadow:4px 4px 0 var(--hot);
+  }
+  .section-title .count{ font-size:.85rem; color:var(--cyan); text-shadow:none }
+
+  .grid{ display:grid; gap:26px; grid-template-columns:repeat(auto-fill,minmax(255px,1fr)) }
+  .card{
+    background:var(--paper); border:4px solid var(--ink); border-radius:24px;
+    box-shadow:var(--shadow); padding:14px; transform:rotate(var(--rot,0deg));
+    transition:transform .18s, box-shadow .18s; cursor:pointer;
+  }
+  .card:hover{ transform:translate(-3px,-3px) rotate(0); box-shadow:12px 12px 0 var(--ink) }
+  .card-art{
+    border:3px solid var(--ink); border-radius:18px; padding:6px;
+    display:grid; place-items:center; overflow:hidden;
+    background:radial-gradient(#0b0b0f1f 1.5px, transparent 1.5px) 0 0/14px 14px, var(--art,#ffe9f4);
+  }
+  .card-art svg{ width:100%; max-width:240px; height:auto; display:block }
+  .card-body{ padding:10px 4px 2px }
+  .card h3{ font-family:var(--font-display); font-size:.98rem; margin:10px 0 4px; text-transform:uppercase; line-height:1.15 }
+  .tagline{ font-size:.82rem; color:#5b5568; margin:0 0 10px; min-height:2.3em }
+  .stats{ display:flex; flex-direction:column; gap:5px; margin-bottom:12px }
+  .stat{ display:flex; align-items:center; gap:7px; font-size:.62rem; font-family:var(--font-display); letter-spacing:.06em }
+  .stat-k{ width:48px }
+  .stat-v{ width:26px; text-align:right }
+  .bar{ flex:1; height:9px; background:#0b0b0f14; border:2px solid var(--ink); border-radius:99px; overflow:hidden }
+  .bar i{ display:block; height:100%; background:linear-gradient(90deg,var(--hot),var(--orange)) }
+  .scream-btn{ width:100% }
+  .card.scream-anim{ animation:wobble .4s ease }
+  @keyframes wobble{
+    0%,100%{ transform:rotate(var(--rot,0deg)) }
+    25%{ transform:rotate(calc(var(--rot,0deg) + 3deg)) translateY(-6px) }
+    60%{ transform:rotate(calc(var(--rot,0deg) - 3deg)) translateY(2px) }
+  }
+
+  /* ---------- fixed fx ---------- */
+  .banner{
+    position:fixed; top:18px; left:50%; z-index:10; pointer-events:none;
+    transform:translate(-50%,-24px); opacity:0;
+    background:var(--hot); color:#fff; border:4px solid var(--ink); border-radius:16px;
+    padding:12px 26px; font-family:var(--font-display); font-size:clamp(1rem,3vw,1.6rem);
+    box-shadow:6px 6px 0 var(--ink); text-transform:uppercase; text-align:center;
+    transition:transform .3s cubic-bezier(.2,1.4,.4,1), opacity .2s;
+  }
+  .banner.show{ transform:translate(-50%,0); opacity:1 }
+  .toast{
+    position:fixed; right:18px; bottom:18px; z-index:20; pointer-events:none;
+    background:var(--paper); border:3px solid var(--ink); border-radius:14px;
+    box-shadow:5px 5px 0 var(--ink); padding:10px 16px; max-width:min(340px,80vw);
+    font-family:var(--font-display); font-size:.84rem; text-transform:uppercase;
+    opacity:0; transform:translateY(16px); transition:.25s;
+  }
+  .toast.show{ opacity:1; transform:translateY(0) }
+  .pop{
+    position:fixed; z-index:30; pointer-events:none; white-space:nowrap;
+    font-family:var(--font-display); font-size:1.35rem; color:#fff;
+    text-shadow:3px 3px 0 var(--ink); text-transform:uppercase;
+    animation:floatUp 1s ease-out forwards;
+  }
+  @keyframes floatUp{
+    from{ opacity:1; transform:translate(-50%,0) rotate(-4deg) scale(.7) }
+    to{ opacity:0; transform:translate(-50%,-90px) rotate(6deg) scale(1.15) }
+  }
+
+  /* ---------- chaos mode ---------- */
+  body.chaos main, body.chaos header, body.chaos footer, body.chaos .ticker{ animation:shake .35s infinite }
+  @keyframes shake{
+    0%,100%{ transform:translate(0) }
+    25%{ transform:translate(-4px,2px) rotate(-.2deg) }
+    50%{ transform:translate(4px,-3px) }
+    75%{ transform:translate(-3px,-1px) }
+  }
+
+  footer{ text-align:center; color:#cfc9ff; padding:26px 20px 60px; font-size:.85rem }
+  footer b{ color:var(--lime) }
+
+  /* ---------- responsive / a11y ---------- */
+  @media (max-width:860px){
+    .hero{ grid-template-columns:1fr }
+    .site-head{ padding-top:36px }
+  }
+  @media (prefers-reduced-motion: reduce){
+    *, *::before, *::after{
+      animation-duration:.001ms !important;
+      animation-iteration-count:1 !important;
+      transition-duration:.001ms !important;
+    }
+    .ticker-track{ animation:none }
+  }
+</style>
+</head>
+<body>
+<canvas id="rain" aria-hidden="true"></canvas>
+
+<div class="banner" id="banner" role="status">MAXIMUM BRAINROT ACHIEVED 🧠💥</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<header class="site-head">
+  <div class="badge">100% ORGANIC SLOP · CERTIFIED UNHINGED</div>
+  <h1 class="glitch">Brainrot Zone 9000</h1>
+  <p class="sub">A museum of creatures living rent-free in your skull. Click them. They will scream.</p>
+</header>
+
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <div class="ticker-copy">
+      <span>🧠 CERTIFIED SLOP</span><span>•</span><span>100% ORGANIC BRAINROT</span><span>•</span>
+      <span>ATTENTION SPAN: GONE</span><span>•</span><span>RIZZ LEVELS CRITICAL</span><span>•</span>
+      <span>NO THOUGHTS HEAD EMPTY</span><span>•</span><span>SKIBIDI ACCREDITED</span><span>•</span>
+    </div>
+    <div class="ticker-copy">
+      <span>🧠 CERTIFIED SLOP</span><span>•</span><span>100% ORGANIC BRAINROT</span><span>•</span>
+      <span>ATTENTION SPAN: GONE</span><span>•</span><span>RIZZ LEVELS CRITICAL</span><span>•</span>
+      <span>NO THOUGHTS HEAD EMPTY</span><span>•</span><span>SKIBIDI ACCREDITED</span><span>•</span>
+    </div>
+  </div>
+</div>
+
+<main>
+  <section class="hero" aria-label="Featured brainrot">
+    <div class="panel showcase" id="showcase">
+      <div class="sticker">FEATURED SLOP</div>
+      <div class="showcase-art" id="showcaseArt"></div>
+      <div class="showcase-info">
+        <h2 id="showcaseName"></h2>
+        <p id="showcaseTag"></p>
+      </div>
+    </div>
+
+    <div class="panel side">
+      <h2 class="side-title">The Slop Machine</h2>
+      <p class="side-text">Press the button. Receive brainrot. Repeat until your attention span is gone.</p>
+      <button class="btn big" id="summon" type="button">🔥 Summon Brainrot</button>
+      <div class="meter">
+        <div class="meter-head"><span>Chaos Meter</span><b id="chaosPct">0%</b></div>
+        <div class="meter-track"><div class="meter-fill" id="chaosFill"></div></div>
+        <p class="hint">Feed it by clicking creatures. At 100%… something terrible happens.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="roster" aria-label="The roster">
+    <div class="roster-head">
+      <h2 class="section-title">The Roster <span class="count">(12 certified freaks)</span></h2>
+      <button class="btn small" id="screamAll" type="button">📣 Scream Everything</button>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+</main>
+
+<footer>
+  © 2026 <b>BRAINROT ZONE 9000</b> · no thoughts, head empty ·
+  <span>Parody fan page. All artwork is original SVG. Not affiliated with anyone.</span>
+</footer>
+
+<script>
+/* =========================================================
+   DATA
+   ========================================================= */
+const BRAINROTS = [
+  { name:"TRALALERO SNEAKERINO", emoji:"🦈", kind:"shark",
+    tag:"Shark. Sneakers. Zero thoughts. He just walks.",
+    cry:"TRA LA LA LERO!", stats:{rizz:88,aura:74,skibidi:61,power:92},
+    palette:{body1:"#7fb6d4", body2:"#3d6c8a"} },
+  { name:"BOMBARDINO CROCOPASTA", emoji:"✈️", kind:"croc",
+    tag:"Crocodile bomber jet. The pasta is structural.",
+    cry:"BOMBARDIRO!", stats:{rizz:64,aura:91,skibidi:70,power:96},
+    palette:{body1:"#9ad95f", body2:"#4f8a2e"} },
+  { name:"TUNG TUNG TUNG SQUARCIO", emoji:"🪵", kind:"log",
+    tag:"A log that hates you. Armed with a bat.",
+    cry:"TUNG TUNG TUNG!", stats:{rizz:40,aura:89,skibidi:55,power:99},
+    palette:{body1:"#c39264", body2:"#7d5230"} },
+  { name:"BANANITA PIJAMITA", emoji:"🍌", kind:"banana",
+    tag:"Banana in pajamas. Perpetually asleep.",
+    cry:"BANANA PIZZA!", stats:{rizz:73,aura:66,skibidi:44,power:58},
+    palette:{body1:"#ffe45c", body2:"#e0b32b"} },
+  { name:"CAPPUCCINO ASSASSINO", emoji:"☕", kind:"cup",
+    tag:"Espresso-fueled ninja. Decaf is fatal.",
+    cry:"CAPPUCCINO!", stats:{rizz:82,aura:87,skibidi:66,power:84},
+    palette:{body1:"#ffffff", body2:"#e6d9c8"} },
+  { name:"BALLERINA CAFFETTINA", emoji:"🩰", kind:"ballerina",
+    tag:"Pirouettes into your skull. Uninvited.",
+    cry:"PIRUETTA!", stats:{rizz:90,aura:79,skibidi:58,power:63},
+    palette:{body1:"#fff2f8", body2:"#f2c9dc"} },
+  { name:"FRIGO CAMMELLO", emoji:"🐫", kind:"fridge",
+    tag:"Refrigerator with camel features. Cold humps.",
+    cry:"FRIGO!", stats:{rizz:58,aura:72,skibidi:88,power:76},
+    palette:{body1:"#f4f9fb", body2:"#cfdde4"} },
+  { name:"LIRILI LARILA", emoji:"🌵", kind:"cactus",
+    tag:"Cactus elephant. Hydrated once, in 2019.",
+    cry:"LIRILI LARILA!", stats:{rizz:69,aura:84,skibidi:52,power:81},
+    palette:{body1:"#a8e05f", body2:"#6c9e33"} },
+  { name:"BONECA AMBALABU", emoji:"🐸", kind:"frog",
+    tag:"Frog fused with a tire. Rotates at 40mph.",
+    cry:"AMBALABU!", stats:{rizz:61,aura:77,skibidi:93,power:70},
+    palette:{body1:"#8ee06a", body2:"#4e9e35"} },
+  { name:"SKIBIDI SINKOLINO", emoji:"🚽", kind:"toilet",
+    tag:"Toilet with ambitions. Flushes your focus.",
+    cry:"SKIBIDI!", stats:{rizz:48,aura:95,skibidi:100,power:90},
+    palette:{body1:"#fdfefe", body2:"#d7e6ea"} },
+  { name:"SIGMA LUPO", emoji:"🐺", kind:"wolf",
+    tag:"Lone wolf. Grinds at 3am. Never sleeps.",
+    cry:"SIGMA!", stats:{rizz:97,aura:92,skibidi:40,power:88},
+    palette:{body1:"#b9c3cc", body2:"#76828d"} },
+  { name:"PIZZA TARTARUGA", emoji:"🍕", kind:"turtle",
+    tag:"Turtle with a pizza shell. Extra cheese, extra slow.",
+    cry:"PIZZA TURTLE!", stats:{rizz:66,aura:60,skibidi:71,power:74},
+    palette:{body1:"#9ad95f", body2:"#4f8a2e"} }
+];
+
+const ROTS = [-2, 1.5, -1, 2.5, -2.5, 1, -1.5, 2, -0.5, 1.8, -2.2, 0.8];
+const ART = [
+  "linear-gradient(160deg,#ffe9f4,#e4fffb)",
+  "linear-gradient(160deg,#fff6d6,#ffe3c2)",
+  "linear-gradient(160deg,#e8e2ff,#d9fff2)",
+  "linear-gradient(160deg,#ffe2e2,#e9f7ff)",
+  "linear-gradient(160deg,#e2ffe9,#fff0f6)",
+  "linear-gradient(160deg,#e3f2ff,#f7e8ff)"
+];
+
+const PHRASES = [
+  "NO THOUGHTS, HEAD EMPTY","CERTIFIED BRAINROT MOMENT","RIZZLER DETECTED",
+  "SKIBIDI CREDITS +10","YOUR ATTENTION SPAN HAS LEFT THE CHAT",
+  "GIGA SLOP ACQUIRED","SIGMA GRINDSET ACTIVATED","THE VOICES ARE WINNING",
+  "3AM ENERGY AT 3PM","MOM SAYS DINNER IS READY","HEAD EMPTY. STOMACH FULL.",
+  "AURA +9000","TOUCH GRASS: OPTIONAL","BRO IS COOKED","W SKIBIDI"
+];
+
+const RAIN_EMOJI = ["🧠","💥","🔥","😭","🚽","🦈","👟","⚡","💀","✨","🍕","🪵"];
+
+/* =========================================================
+   SVG CREATURE FACTORY
+   ========================================================= */
+function mouthShape(kind, cx, my){
+  switch(kind){
+    case "grin":
+      return `<rect x="${cx-16}" y="${my-7}" width="32" height="16" rx="8" fill="#fff"/>` +
+             `<path d="M${cx-6} ${my-5} v12 M${cx+6} ${my-5} v12" fill="none" stroke-width="2"/>`;
+    case "teeth":
+      return `<path d="M${cx-18} ${my-6} h36 v8 l-6 -5 l-6 5 l-6 -5 l-6 5 l-6 -5 l-6 5 Z" fill="#fff"/>`;
+    case "smile":
+      return `<path d="M${cx-13} ${my-3} q13 13 26 0" fill="none" stroke-width="3.5"/>`;
+    case "smirk":
+      return `<path d="M${cx-13} ${my-1} q10 10 25 3" fill="none" stroke-width="4"/>`;
+    case "o":
+      return `<ellipse cx="${cx}" cy="${my+2}" rx="8" ry="9" fill="#3a0d18"/>`;
+    case "fang":
+      return `<path d="M${cx-15} ${my-3} q15 15 30 0" fill="#3a0d18"/>` +
+             `<path d="M${cx-11} ${my} l3.5 8 l3.5 -8 Z M${cx+5} ${my} l3.5 8 l3.5 -8 Z" fill="#fff"/>`;
+    case "tongue":
+      return `<path d="M${cx-15} ${my-2} q15 16 30 0" fill="#3a0d18"/>` +
+             `<ellipse cx="${cx}" cy="${my+9}" rx="10" ry="6" fill="#ff7aa8"/>`;
+    default:
+      return "";
+  }
+}
+
+function face(cx, cy, o){
+  o = o || {};
+  const r = o.r || 13;
+  const gap = o.gap || 36;
+  const px = o.px === undefined ? 4 : o.px;
+  const py = o.py === undefined ? -3 : o.py;
+  const l = cx - gap / 2;
+  const rr = cx + gap / 2;
+  const my = cy + r + 11;
+
+  const eyes =
+    `<circle cx="${l}" cy="${cy}" r="${r}" fill="#fff"/>` +
+    `<circle cx="${l + px}" cy="${cy + py}" r="${r * 0.42}" fill="#0b0b0f"/>` +
+    `<circle cx="${rr}" cy="${cy}" r="${r}" fill="#fff"/>` +
+    `<circle cx="${rr + px}" cy="${cy + py}" r="${r * 0.42}" fill="#0b0b0f"/>`;
+
+  const blush = o.blush === false ? "" :
+    `<circle cx="${l - r - 2}" cy="${cy + r + 8}" r="7" fill="#ff8fb1" opacity=".65"/>` +
+    `<circle cx="${rr + r + 2}" cy="${cy + r + 8}" r="7" fill="#ff8fb1" opacity=".65"/>`;
+
+  const brows = o.angry ?
+    `<path d="M${l - r} ${cy - r - 3} L${l + r} ${cy - r + 5} M${rr - r} ${cy - r + 5} L${rr + r} ${cy - r - 3}" fill="none" stroke-width="4"/>` : "";
+
+  return eyes + blush + mouthShape(o.mouth || "grin", cx, my) + brows;
+}
+
+const KINDS = {
+  shark(p, g){
+    return `
+      <path d="M120 80 L144 42 L166 86 Z" fill="${p.body2}"/>
+      <path d="M48 128 L10 96 L32 128 L14 162 Z" fill="${p.body2}"/>
+      <ellipse cx="120" cy="136" rx="78" ry="46" fill="url(#${g})"/>
+      <ellipse cx="118" cy="156" rx="56" ry="18" fill="#eef7fb"/>
+      <g transform="translate(94 176) rotate(-8)">
+        <rect x="-20" y="-9" width="46" height="19" rx="9" fill="#fff"/>
+        <rect x="-20" y="3" width="46" height="9" rx="4" fill="#ff2d81"/>
+        <path d="M-9 -4 h16 M-7 2 h14" stroke="#ff2d81" stroke-width="2.5"/>
+      </g>
+      <g transform="translate(148 176) rotate(8)">
+        <rect x="-20" y="-9" width="46" height="19" rx="9" fill="#fff"/>
+        <rect x="-20" y="3" width="46" height="9" rx="4" fill="#ff2d81"/>
+        <path d="M-9 -4 h16 M-7 2 h14" stroke="#ff2d81" stroke-width="2.5"/>
+      </g>
+      ${face(118, 116, {r:15, gap:48, mouth:"fang", px:5, py:-4})}
+    `;
+  },
+
+  croc(p, g){
+    return `
+      <path d="M66 122 L16 92 L44 132 Z" fill="${p.body2}"/>
+      <circle cx="30" cy="106" r="7" fill="#fff"/>
+      <path d="M168 118 L214 88 L196 128 Z" fill="${p.body2}"/>
+      <rect x="42" y="124" width="158" height="54" rx="27" fill="url(#${g})"/>
+      <rect x="164" y="140" width="66" height="30" rx="15" fill="${p.body2}"/>
+      <circle cx="212" cy="150" r="3" fill="#0b0b0f"/>
+      <circle cx="212" cy="160" r="3" fill="#0b0b0f"/>
+      <path d="M168 170 l6 9 l6 -9 l6 9 l6 -9 l6 9 l6 -9 l6 9" fill="#fff"/>
+      ${face(108, 140, {r:13, gap:42, mouth:"smile"})}
+    `;
+  },
+
+  log(p, g){
+    return `
+      <g transform="rotate(-22 166 92)">
+        <rect x="158" y="22" width="16" height="98" rx="8" fill="#e0a83e"/>
+        <rect x="152" y="112" width="28" height="20" rx="9" fill="#7d5230"/>
+      </g>
+      <rect x="84" y="50" width="72" height="152" rx="34" fill="url(#${g})"/>
+      <path d="M92 102 q32 -12 56 0 M92 158 q32 12 56 0" fill="none" stroke-width="2.5" opacity=".45"/>
+      <circle cx="120" cy="128" r="10" fill="none" stroke-width="2.5" opacity=".45"/>
+      <rect x="94" y="192" width="22" height="14" rx="7" fill="${p.body2}"/>
+      <rect x="124" y="192" width="22" height="14" rx="7" fill="${p.body2}"/>
+      ${face(120, 90, {r:12, gap:36, mouth:"teeth", angry:true})}
+    `;
+  },
+
+  banana(p, g){
+    return `
+      <path d="M62 196 C38 126 80 56 150 42 C188 34 206 56 198 84 C170 60 118 76 100 128 C90 158 94 182 114 200 C94 208 74 206 62 196 Z" fill="url(#${g})"/>
+      <path d="M104 60 Q122 18 160 24 L154 42 Q126 38 112 66 Z" fill="#ff8fb1"/>
+      <circle cx="162" cy="22" r="8" fill="#fff"/>
+      <circle cx="118" cy="126" r="3.5" fill="#fff" opacity=".9"/>
+      <circle cx="134" cy="152" r="3.5" fill="#fff" opacity=".9"/>
+      <circle cx="108" cy="158" r="3" fill="#fff" opacity=".9"/>
+      ${face(128, 112, {r:11, gap:30, mouth:"o"})}
+      <g stroke="none" fill="#0b0b0f" opacity=".6" font-size="15">
+        <text x="176" y="118">z</text><text x="186" y="100">z</text><text x="194" y="84">z</text>
+      </g>
+    `;
+  },
+
+  cup(p, g){
+    return `
+      <path d="M30 200 L172 64" stroke="#cfd8dc" stroke-width="7"/>
+      <path d="M172 64 l11 -13" stroke="#0b0b0f" stroke-width="7"/>
+      <g transform="rotate(-45 36 194)"><rect x="20" y="188" width="34" height="11" rx="5" fill="#7d5230"/></g>
+      <ellipse cx="120" cy="198" rx="64" ry="12" fill="#fff"/>
+      <path d="M74 100 h92 l-10 80 q-36 14 -72 0 Z" fill="url(#${g})"/>
+      <ellipse cx="120" cy="100" rx="46" ry="13" fill="#5a2d0c"/>
+      <ellipse cx="120" cy="98" rx="30" ry="8" fill="#8a4b1e"/>
+      <rect x="64" y="122" width="112" height="16" rx="4" fill="#0b0b0f"/>
+      <path d="M176 128 q24 8 30 26" fill="none" stroke-width="5"/>
+      <path d="M176 140 q20 10 22 24" fill="none" stroke-width="5"/>
+      ${face(120, 152, {r:11, gap:34, mouth:"smirk"})}
+      <path d="M100 72 q-8 -14 4 -22 M120 72 q-8 -14 4 -22 M140 72 q-8 -14 4 -22" fill="none" stroke="#fff" stroke-width="4" opacity=".85"/>
+    `;
+  },
+
+  ballerina(p, g){
+    return `
+      <path d="M54 158 L120 200 L186 158 L172 176 L120 212 L68 176 Z" fill="#ffb3d1"/>
+      <ellipse cx="120" cy="206" rx="66" ry="10" fill="#fff"/>
+      <path d="M76 92 h88 l-10 68 q-34 12 -68 0 Z" fill="url(#${g})"/>
+      <ellipse cx="120" cy="92" rx="44" ry="12" fill="#5a2d0c"/>
+      <ellipse cx="120" cy="90" rx="28" ry="7" fill="#8a4b1e"/>
+      ${face(120, 128, {r:11, gap:34, mouth:"smile"})}
+      <g stroke="none" font-size="18"><text x="22" y="56">✨</text><text x="196" y="72">🎀</text></g>
+    `;
+  },
+
+  fridge(p, g){
+    return `
+      <rect x="56" y="84" width="26" height="54" rx="13" fill="#e8b87a"/>
+      <circle cx="64" cy="76" r="27" fill="#e8b87a"/>
+      <path d="M42 62 l-10 -18 l18 8 Z" fill="#e8b87a"/>
+      <circle cx="58" cy="84" r="3.2" fill="#0b0b0f"/>
+      <circle cx="72" cy="82" r="3.2" fill="#0b0b0f"/>
+      <path d="M54 94 q8 7 16 0" fill="none" stroke-width="3"/>
+      <rect x="88" y="48" width="106" height="156" rx="16" fill="url(#${g})"/>
+      <path d="M88 106 h106"/>
+      <rect x="176" y="68" width="8" height="28" rx="4" fill="#0b0b0f"/>
+      <rect x="176" y="122" width="8" height="36" rx="4" fill="#0b0b0f"/>
+      <circle cx="112" cy="78" r="6" fill="#ff2d81"/>
+      <circle cx="130" cy="78" r="6" fill="#2dfaff"/>
+      <rect x="108" y="130" width="26" height="34" rx="4" fill="#c8ff2e"/>
+      <rect x="152" y="130" width="26" height="34" rx="4" fill="#ffb3d1"/>
+    `;
+  },
+
+  cactus(p, g){
+    return `
+      <ellipse cx="86" cy="92" rx="22" ry="28" fill="#8fce5a"/>
+      <ellipse cx="164" cy="92" rx="22" ry="28" fill="#8fce5a"/>
+      <rect x="100" y="58" width="56" height="134" rx="26" fill="url(#${g})"/>
+      <path d="M102 112 q-34 -2 -34 -26 q0 -14 11 -14 q9 0 9 11 q0 12 14 12 Z" fill="url(#${g})"/>
+      <path d="M154 146 q34 -2 34 -28 q0 -14 -11 -14 q-9 0 -9 11 q0 14 -14 14 Z" fill="url(#${g})"/>
+      <path d="M120 122 q-4 40 14 48 q12 4 15 -9 l7 -7 q-4 20 -20 20 q-16 -2 -20 -16 q-4 -16 4 -36 Z" fill="${p.body2}"/>
+      ${face(122, 92, {r:10, gap:30, mouth:"smile"})}
+      <circle cx="128" cy="60" r="5" fill="#ff8fb1"/>
+      <circle cx="134" cy="56" r="4" fill="#fff"/>
+      <circle cx="122" cy="56" r="4" fill="#fff"/>
+    `;
+  },
+
+  frog(p, g){
+    return `
+      <circle cx="120" cy="166" r="46" fill="none" stroke="#2b2b33" stroke-width="26"/>
+      <circle cx="120" cy="166" r="46" fill="none" stroke="#454552" stroke-width="26" stroke-dasharray="9 12" opacity=".5"/>
+      <circle cx="120" cy="166" r="20" fill="#9aa0a6" stroke="#2b2b33" stroke-width="4"/>
+      <circle cx="92" cy="80" r="17" fill="url(#${g})"/>
+      <circle cx="150" cy="78" r="17" fill="url(#${g})"/>
+      <circle cx="120" cy="110" r="46" fill="url(#${g})"/>
+      ${face(120, 86, {r:12, gap:58, mouth:"tongue"})}
+    `;
+  },
+
+  toilet(p, g){
+    return `
+      <circle cx="120" cy="40" r="21" fill="#f2c9a0"/>
+      <path d="M100 32 q10 -20 30 -14 q14 4 10 18" fill="none" stroke-width="4"/>
+      <rect x="98" y="50" width="74" height="52" rx="9" fill="url(#${g})"/>
+      <path d="M72 110 h96 l-12 74 q-36 12 -72 0 Z" fill="url(#${g})"/>
+      <ellipse cx="120" cy="110" rx="50" ry="15" fill="#fff"/>
+      <ellipse cx="120" cy="110" rx="38" ry="10" fill="#a8ecff"/>
+      <path d="M58 132 q-10 32 32 42" fill="none" stroke="#a8ecff" stroke-width="6" opacity=".75"/>
+      ${face(120, 38, {r:6.5, gap:22, mouth:"smile"})}
+      <ellipse cx="116" cy="150" rx="7" ry="9" fill="#0b0b0f"/>
+      <ellipse cx="130" cy="150" rx="7" ry="9" fill="#0b0b0f"/>
+      <path d="M108 164 q12 10 24 0" fill="none" stroke-width="3.5"/>
+    `;
+  },
+
+  wolf(p, g){
+    return `
+      <path d="M82 54 L64 12 L108 40 Z" fill="url(#${g})"/>
+      <path d="M158 54 L176 12 L132 40 Z" fill="url(#${g})"/>
+      <circle cx="120" cy="104" r="56" fill="url(#${g})"/>
+      <ellipse cx="120" cy="134" rx="32" ry="21" fill="#eef2f4"/>
+      <ellipse cx="120" cy="120" rx="11" ry="8" fill="#0b0b0f"/>
+      <rect x="70" y="84" width="100" height="10" rx="5" fill="#0b0b0f"/>
+      <rect x="76" y="74" width="38" height="24" rx="8" fill="#101018" stroke="#2dfaff" stroke-width="3"/>
+      <rect x="126" y="74" width="38" height="24" rx="8" fill="#101018" stroke="#2dfaff" stroke-width="3"/>
+      <path d="M84 82 l14 -3 M134 82 l14 -3" stroke="#2dfaff" stroke-width="3"/>
+      <path d="M100 146 q18 12 34 2" fill="none" stroke-width="4"/>
+      <path d="M76 168 q44 36 88 0" fill="none" stroke="#e0a83e" stroke-width="6" stroke-dasharray="3 7"/>
+      <g stroke="none" font-size="20"><text x="112" y="204">Σ</text><text x="182" y="66">⚡</text></g>
+    `;
+  },
+
+  turtle(p, g){
+    return `
+      <path d="M46 160 Q120 46 194 160" fill="none" stroke="#c98a2b" stroke-width="22"/>
+      <path d="M52 158 Q120 58 188 158 Z" fill="#ffd23f"/>
+      <circle cx="92" cy="130" r="9" fill="#d93636"/>
+      <circle cx="128" cy="112" r="7" fill="#d93636"/>
+      <circle cx="156" cy="136" r="10" fill="#d93636"/>
+      <circle cx="112" cy="150" r="5" fill="#3f9e3f"/>
+      <circle cx="74" cy="150" r="4" fill="#3f9e3f"/>
+      <ellipse cx="70" cy="176" rx="13" ry="9" fill="#8fce5a"/>
+      <ellipse cx="166" cy="176" rx="13" ry="9" fill="#8fce5a"/>
+      <circle cx="196" cy="146" r="27" fill="url(#${g})"/>
+      ${face(196, 140, {r:8, gap:24, mouth:"smile"})}
+    `;
+  }
+};
+
+function creatureSVG(c, i){
+  const g = "bg" + i;
+  return `<svg viewBox="0 0 240 240" role="img" aria-label="${c.name}">
+    <defs>
+      <linearGradient id="${g}" x1="0" y1="0" x2="0.2" y2="1">
+        <stop offset="0" stop-color="${c.palette.body1}"/>
+        <stop offset="1" stop-color="${c.palette.body2}"/>
+      </linearGradient>
+    </defs>
+    <ellipse cx="120" cy="216" rx="72" ry="12" fill="#0b0b0f" opacity=".13"/>
+    <g stroke="#0b0b0f" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">${KINDS[c.kind](c.palette, g)}</g>
+  </svg>`;
+}
+
+/* =========================================================
+   UI BUILD
+   ========================================================= */
+const $ = (s) => document.querySelector(s);
+const grid = $("#grid");
+const showcase = $("#showcase");
+const showcaseArt = $("#showcaseArt");
+const showcaseName = $("#showcaseName");
+const showcaseTag = $("#showcaseTag");
+const fill = $("#chaosFill");
+const pct = $("#chaosPct");
+const banner = $("#banner");
+const toastEl = $("#toast");
+
+function statsHTML(s){
+  const rows = [["RIZZ", s.rizz], ["AURA", s.aura], ["SKIBIDI", s.skibidi], ["MEME", s.power]];
+  return `<div class="stats">${rows.map(([k, v]) =>
+    `<div class="stat"><span class="stat-k">${k}</span><div class="bar"><i style="width:${v}%"></i></div><span class="stat-v">${v}</span></div>`
+  ).join("")}</div>`;
+}
+
+function cardHTML(c, i){
+  return `<article class="card" data-i="${i}" style="--rot:${ROTS[i]}deg;--art:${ART[i % ART.length]}">
+    <div class="card-art">${creatureSVG(c, i)}</div>
+    <div class="card-body">
+      <h3>${c.emoji} ${c.name}</h3>
+      <p class="tagline">${c.tag}</p>
+      ${statsHTML(c.stats)}
+      <button class="btn small scream-btn" type="button">📣 Scream</button>
+    </div>
+  </article>`;
+}
+
+/* =========================================================
+   AUDIO
+   ========================================================= */
+let ac = null;
+function audioCtx(){
+  ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+  if (ac.state === "suspended") ac.resume();
+  return ac;
+}
+
+function bleep(freq){
+  try {
+    const ctx = audioCtx();
+    const o = ctx.createOscillator();
+    const g = ctx.createGain();
+    o.type = "square";
+    o.frequency.value = freq;
+    g.gain.value = 0.045;
+    o.connect(g).connect(ctx.destination);
+    o.start();
+    g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.18);
+    o.stop(ctx.currentTime + 0.2);
+  } catch (e) { /* audio is optional */ }
+}
+
+function playBoom(){
+  try {
+    const ctx = audioCtx();
+    const o = ctx.createOscillator();
+    const g = ctx.createGain();
+    o.type = "sawtooth";
+    o.frequency.setValueAtTime(190, ctx.currentTime);
+    o.frequency.exponentialRampToValueAtTime(42, ctx.currentTime + 0.5);
+    g.gain.setValueAtTime(0.0001, ctx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.12, ctx.currentTime + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.6);
+    o.connect(g).connect(ctx.destination);
+    o.start();
+    o.stop(ctx.currentTime + 0.65);
+  } catch (e) { /* no big deal */ }
+}
+
+/* =========================================================
+   EMOJI RAIN
+   ========================================================= */
+const canvas = $("#rain");
+const cctx = canvas.getContext("2d");
+let W = 0, H = 0, DPR = 1;
+const parts = [];
+let raf = null;
+let lastT = 0;
+const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function sizeCanvas(){
+  W = window.innerWidth;
+  H = window.innerHeight;
+  DPR = Math.min(2, window.devicePixelRatio || 1);
+  canvas.width = Math.floor(W * DPR);
+  canvas.height = Math.floor(H * DPR);
+  cctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+}
+sizeCanvas();
+window.addEventListener("resize", sizeCanvas);
+
+function burst(emojis, n, x, y){
+  if (reduced) return;
+  const list = emojis && emojis.length ? emojis : RAIN_EMOJI;
+  x = x === undefined ? W / 2 : x;
+  y = y === undefined ? H / 3 : y;
+  for (let k = 0; k < n; k++){
+    parts.push({
+      x: x + (Math.random() - 0.5) * 160,
+      y: y + (Math.random() - 0.5) * 80,
+      vx: (Math.random() - 0.5) * 5,
+      vy: -Math.random() * 9 - 3,
+      rot: Math.random() * 6.28,
+      vr: (Math.random() - 0.5) * 0.25,
+      size: 16 + Math.random() * 22,
+      life: 0,
+      ttl: 1.6 + Math.random() * 1.8,
+      e: list[Math.floor(Math.random() * list.length)]
+    });
+  }
+  if (parts.length > 160) parts.splice(0, parts.length - 160);
+  if (!raf) raf = requestAnimationFrame(tick);
+}
+
+function tick(t){
+  const dt = Math.min(0.05, (t - (lastT || t)) / 1000);
+  lastT = t;
+  cctx.clearRect(0, 0, W, H);
+  for (let k = parts.length - 1; k >= 0; k--){
+    const p = parts[k];
+    p.life += dt;
+    p.x += p.vx * 60 * dt;
+    p.y += p.vy * 60 * dt;
+    p.vy += 40 * dt;
+    p.rot += p.vr * 60 * dt;
+    if (p.life > p.ttl){ parts.splice(k, 1); continue; }
+    cctx.save();
+    cctx.translate(p.x, p.y);
+    cctx.rotate(p.rot);
+    cctx.globalAlpha = Math.max(0, 1 - p.life / p.ttl);
+    cctx.font = p.size + "px serif";
+    cctx.textAlign = "center";
+    cctx.textBaseline = "middle";
+    cctx.fillText(p.e, 0, 0);
+    cctx.restore();
+  }
+  if (parts.length){
+    raf = requestAnimationFrame(tick);
+  } else {
+    raf = null;
+    lastT = 0;
+    cctx.clearRect(0, 0, W, H);
+  }
+}
+
+/* =========================================================
+   EFFECTS + STATE
+   ========================================================= */
+let chaos = 0;
+let currentShowcase = 0;
+let toastTimer = null;
+
+function randomPhrase(){
+  return PHRASES[Math.floor(Math.random() * PHRASES.length)];
+}
+
+function toast(msg){
+  toastEl.textContent = msg;
+  toastEl.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2400);
+}
+
+function popText(text, x, y){
+  const d = document.createElement("div");
+  d.className = "pop";
+  d.textContent = text;
+  d.style.left = x + "px";
+  d.style.top = y + "px";
+  document.body.appendChild(d);
+  setTimeout(() => d.remove(), 1000);
+}
+
+function bumpChaos(n){
+  chaos = Math.min(100, chaos + n);
+  fill.style.width = chaos + "%";
+  pct.textContent = Math.round(chaos) + "%";
+  if (chaos >= 100){
+    mega();
+    chaos = 0;
+    setTimeout(() => {
+      fill.style.width = "0%";
+      pct.textContent = "0%";
+    }, 900);
+  }
+}
+
+function mega(){
+  document.body.classList.add("chaos");
+  banner.classList.add("show");
+  burst(["🧠", "💥", "🔥", "😭", "🚽", "🦈", "👟", "⚡", "💀"], 80, W / 2, H / 3);
+  playBoom();
+  setTimeout(() => {
+    document.body.classList.remove("chaos");
+    banner.classList.remove("show");
+  }, 4200);
+}
+
+function yell(i, x, y){
+  const c = BRAINROTS[i];
+  if (!c) return;
+  const card = grid.querySelector('.card[data-i="' + i + '"]');
+  if (card){
+    card.classList.remove("scream-anim");
+    void card.offsetWidth;
+    card.classList.add("scream-anim");
+  }
+  bleep(200 + (i % 12) * 44 + Math.random() * 20);
+  popText(c.cry, (x === undefined ? W / 2 : x), (y === undefined ? H / 2 : y));
+  if (Math.random() < 0.3) toast(randomPhrase());
+  bumpChaos(5);
+}
+
+/* =========================================================
+   WIRING
+   ========================================================= */
+function showInShowcase(i, withFx){
+  const c = BRAINROTS[i];
+  if (!c) return;
+  currentShowcase = i;
+  showcaseArt.innerHTML = creatureSVG(c, i);
+  showcaseName.textContent = c.emoji + " " + c.name;
+  showcaseTag.textContent = c.tag;
+  if (withFx){
+    showcase.classList.remove("flash");
+    void showcase.offsetWidth;
+    showcase.classList.add("flash");
+  }
+}
+
+grid.innerHTML = BRAINROTS.map(cardHTML).join("");
+showInShowcase(0, false);
+
+grid.addEventListener("click", (e) => {
+  const card = e.target.closest(".card");
+  if (!card) return;
+  yell(Number(card.dataset.i), e.clientX, e.clientY);
+});
+
+$("#summon").addEventListener("click", () => {
+  let i = Math.floor(Math.random() * BRAINROTS.length);
+  if (BRAINROTS.length > 1 && i === currentShowcase) i = (i + 1) % BRAINROTS.length;
+  showInShowcase(i, true);
+  playBoom();
+  burst(["🧠", "💥", "🔥", "✨", "🦈", "🚽", "👟", "😭"], 40);
+  bumpChaos(9);
+  toast("SUMMONED: " + BRAINROTS[i].name);
+});
+
+showcase.addEventListener("click", (e) => {
+  yell(currentShowcase, e.clientX, e.clientY);
+});
+
+$("#screamAll").addEventListener("click", () => {
+  BRAINROTS.forEach((c, i) => {
+    setTimeout(() => {
+      const card = grid.querySelector('.card[data-i="' + i + '"]');
+      let x = W / 2, y = H / 2;
+      if (card){
+        const r = card.getBoundingClientRect();
+        x = r.left + r.width / 2;
+        y = r.top + Math.min(r.height / 2, window.innerHeight / 2);
+      }
+      yell(i, x, y);
+    }, i * 110);
+  });
+});
+</script>
+</body>
+</html>
